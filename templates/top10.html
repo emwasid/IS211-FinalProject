@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fantasy Football Stat Tracker</title>
+</head>
+<body>
+
+    <h1>Fantasy Football Stat Tracker</h1>
+    <p><a href="/top10">Top 10 Overall</a></p>
+    <p><a href="/myteam">My Team</a></p>
+    <p><a href="/logout">Logout</a></p>
+
+
+    <p>Top 10 by position:
+        {% for position in positions %}
+        <a href="/top10/{{ position }}">{{ position }}</a>
+        {% endfor %}
+    </p>
+
+    <h2>{{ title }}</h2>
+    <p>2026 season so far with PPR scoring (stats from CBS Sports). Players on my team are highlighted yellow.</p>
+
+    {% if players %}
+    <table border="1">
+        <tr>
+            <th>Rank</th>
+            <th>Player</th>
+            <th>Position</th>
+            <th>Team</th>
+            <th>Games</th>
+            <th>Fantasy Points</th>
+            <th>Points Per Game</th>
+        </tr>
+
+        {% for player in players %}
+
+        {% if player['name'] in my_names %}
+        <tr style="background-color: yellow;">
+        {% else %}
+        <tr>
+        {% endif %}
+
+            <td>{{ loop.index }}</td>
+            <td>{{ player['name'] }}</td>
+            <td>{{ player['position'] }} </td>
+            <td>{{ player['team'] }}</td>
+            <td>{{ player['games'] }}</td>
+            <td>{{ player['points'] }}</td>
+            <td>{{ player['points_per_game'] }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+    <p>No players yet. Run python scraper.py first</p>
+    {% endif %}
+
+</body>
+</html>

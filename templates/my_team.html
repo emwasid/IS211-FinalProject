@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fantasy Football Stat Tracker</title>
+</head>
+<body>
+
+    <h1>Fantasy Football Stat Tracker</h1>
+    <p><a href="/top10">Top 10 Overall</a></p>
+    <p><a href="/myteam">My Team</a></p>
+    <p><a href="/logout">Log Out</a></p>
+
+    <h2>My Team</h2>
+
+    {% if error %}
+    <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form action="/myteam" method="post">
+        <p>Add a player:
+            <select name="player_name" id="">
+                {% for player in players %}
+                <option value="{{ player['name'] }}">{{ player['name'] }} ({{player['position'] }}, {{ player['team'] }})</option>
+                {% endfor %}
+            </select>
+            <input type="submit" value="Add to My Team">
+        </p>
+    </form>
+
+    {% if team %}
+    <table border="1">
+        <tr>
+            <th>Player</th>
+            <th>Position</th>
+            <th>Team</th>
+            <th>Fantasy Points</th>
+            <th>Points Per Game</th>
+            <th>Remove</th>
+        </tr>
+
+        {% for player in team %}
+
+        <tr>
+            <td>{{player['name'] }}</td>
+            <td>{{player['position'] }}</td>
+            <td>{{player['team'] }}</td>
+            <td>{{player['points'] }}</td>
+            <td>{{player['points_per_game'] }}</td>
+            <td>
+            <form action="/myteam/delete/{{ player['id'] }}" method="post">
+                <input type="submit" value="Remove">
+            </form>
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+    <p>Total Fantasy Points: {{ total }}</p>
+    {% else %}
+    <p>No Players on your team yet</p>
+    {% endif %}
+
+
+</body>
+</html>
